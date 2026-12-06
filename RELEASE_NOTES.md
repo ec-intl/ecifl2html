@@ -36,4 +36,10 @@ These candidate notes are prepared on the release branch for review before promo
 
 ## Promotion
 
-Review and merge the release-preparation PR into staging first, then review staging → main. Keep auto-merge disabled. Release/CD jobs may publish packages, update production branches, and build/push images after promotion.
+Enable auto-merge to start PR validation. Implementation and VERSION-only
+preparation PRs must pass required checks and receive approval before merging
+into staging. Once their acceptance criteria are met, promote through the guarded
+staging → main release PR and merge queue; no second approval is required.
+Preserve explicit draft or auto-merge holds until they are lifted. Release/CD jobs
+may publish packages, update production branches, and build/push images after
+promotion.
