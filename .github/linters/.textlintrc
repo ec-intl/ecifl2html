@@ -1,0 +1,13 @@
+{
+  "filters": {
+    "comments": true,
+    "allowlist": {
+      "allow": [
+        "src/ecifl2html"
+      ]
+    }
+  },
+  "rules": {
+    "terminology": true
+  }
+}
