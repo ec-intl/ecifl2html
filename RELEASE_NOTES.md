@@ -4,22 +4,18 @@ Package uploads reject existing filenames rather than assuming they contain the
 same build. If upload succeeds but a later release job fails, rerun only failed
 jobs in that same workflow run; do not rerun the successful upload job.
 
-## Public release automation correction — 2026-11-26
+## Release workflow
 
-Release publishing now runs locally using the built-in GitHub token, after any
-existing deployment job succeeds. It verifies the current main commit matches
-staging's tree and refuses to reuse a version tag from another commit. GitHub
-generates release notes from repository history. No internal workflow access or
-RPAT is needed for this release job.
+The production deployment job requires `RPAT` even when the optional package
+upload is disabled. Branch publication then uses `RPAT` to update `production`
+and `v1` and synchronize `staging`. Before approving promotion, confirm that
+the production environment can access this credential and that its identity
+can perform these updates under the existing branch rules.
 
-The separate release-log workflow is removed: generated release notes replace
-its bookkeeping. Existing log files remain as history. This job does not rewrite
-main/staging, delete feature branches, or update a production branch. Existing
-package deployment steps are preserved. Validate hosted checks before promotion;
-publication is a separate outcome to verify after merge.
-
-The earlier preparation records below are historical; their shared-template and
-RPAT prerequisites are superseded for these two workflows.
+The final GitHub release job runs only after branch publication succeeds. It
+uses the built-in GitHub token to create the release and generated notes, and
+rejects a version tag that points to a different commit. The previous
+release-log workflow is no longer used; existing logs are historical.
 
 Prepared from staging for human review on 2026-11-19. No tag, release, or deployment has been published.
 
