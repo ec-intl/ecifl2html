@@ -6,11 +6,12 @@ jobs in that same workflow run; do not rerun the successful upload job.
 
 ## Release workflow
 
-The production deployment job requires `RPAT` even when the optional package
-upload is disabled. Branch publication then uses `RPAT` to update `production`
-and `v1` and synchronize `staging`. Before approving promotion, confirm that
-the production environment can access this credential and that its identity
-can perform these updates under the existing branch rules.
+Public deployment uses the repository's built-in GitHub token; it does not
+require the private organization token. Optional package uploads retain their
+existing PyPI credential. Branch publication uses the built-in token with
+`contents: write` to update `production`, `v1` and synchronize `staging`.
+Existing branch protections still apply: publication fails if that identity
+cannot perform the guarded staging update.
 
 The final GitHub release job runs only after branch publication succeeds. It
 uses the built-in GitHub token to create the release and generated notes, and
